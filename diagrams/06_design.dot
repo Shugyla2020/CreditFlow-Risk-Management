@@ -1,0 +1,18 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Design Class | слои и паттерны";
+
+rankdir=LR; node [shape=record];
+API [label="FastAPI controllers|+ get_app(db, id, user, role): CreditApplication\l+ action(id, data): dict\l+ auth(token): tuple\l"];
+Repo [label="ApplicationRepository|+ get(db, id: int): CreditApplication\l"];
+State [label="State|+ name: str\l+ next(event: str, role: str): State\l"];
+App [label="CreditApplication|+ id: int\l+ status: str\l+ features: JSON\l+ amount: float\l"];
+Strategy [label="«interface» ScoringStrategy|+ predict(features: dict): dict\l"];
+ML [label="TrainedModelStrategy|+ predict(features: dict): dict\l"];
+Bureau [label="BureauClient|+ fetch(app: CreditApplication): dict\l"];
+Audit [label="AuditEvent|+ user_id: int\l+ previous: str\l+ new: str\l"];
+Doc [label="ApplicantDocument|+ filename: str\l+ verified: bool\l"];
+Result [label="ScoringResult|+ probability: float\l+ category: str\l+ score: int\l"];
+Role [label="Role|+ name: str\l"];
+User [label="User|+ role_id: int\l+ name: str\l+ active: bool\l"];
+API->Repo [style=dashed,label="uses"];Repo->App [label="loads"];API->State [style=dashed,label="transition"];State->App [label="status"];API->Strategy [style=dashed];ML->Strategy [arrowhead=empty,style=dashed,label="realizes"];API->Bureau [style=dashed];App->Doc [dir=both,arrowtail=diamond,label="1 : 0..*"];App->Result [dir=both,arrowtail=diamond,label="1 : 0..*"];App->Audit [label="1 : 0..*"];Role->User [dir=both,arrowtail=odiamond,label="1 : 0..*"];
+
+}

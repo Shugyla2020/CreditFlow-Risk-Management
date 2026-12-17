@@ -1,0 +1,14 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Communication | submit";
+rankdir=LR;
+p0 [label="Клиент"];
+p1 [label="React"];
+p2 [label="API"];
+p3 [label="DB"];
+p0->p1 [label="1. Анкета"];
+p1->p2 [label="2. POST /applications"];
+p2->p3 [label="3. INSERT app/income/debt/audit"];
+p2->p1 [label="4. Draft"];
+p1->p2 [label="5. POST /action submit"];
+p2->p3 [label="6. UPDATE + audit"];
+p2->p1 [label="7. Submitted"];
+}

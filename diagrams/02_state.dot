@@ -1,0 +1,29 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="State Machine | жизненный цикл заявки";
+rankdir=LR; start [shape=point]; start -> Draft;"Approved" [label="Approved",peripheries=2,fillcolor="#DCEDE2"];
+"Draft" [label="Draft"];
+"Pending Approval" [label="Pending\nApproval"];
+"Rejected" [label="Rejected",peripheries=2,fillcolor="#DCEDE2"];
+"Requires Correction" [label="Requires\nCorrection"];
+"Risk Review" [label="Risk\nReview"];
+"Scoring in Progress" [label="Scoring\nin\nProgress"];
+"Submitted" [label="Submitted"];
+"Under Verification" [label="Under\nVerification"];
+"Withdrawn" [label="Withdrawn",peripheries=2,fillcolor="#DCEDE2"];
+"Draft" -> "Submitted" [label="submit [client]"];
+"Requires Correction" -> "Submitted" [label="submit [client]"];
+"Under Verification" -> "Withdrawn" [label="withdraw [client]"];
+"Risk Review" -> "Withdrawn" [label="withdraw [client]"];
+"Pending Approval" -> "Withdrawn" [label="withdraw [client]"];
+"Draft" -> "Withdrawn" [label="withdraw [client]"];
+"Submitted" -> "Withdrawn" [label="withdraw [client]"];
+"Requires Correction" -> "Withdrawn" [label="withdraw [client]"];
+"Submitted" -> "Under Verification" [label="verify [officer]"];
+"Under Verification" -> "Requires Correction" [label="return [officer]"];
+"Under Verification" -> "Scoring in Progress" [label="check [officer]"];
+"Scoring in Progress" -> "Risk Review" [label="score [risk]"];
+"Risk Review" -> "Under Verification" [label="extra [risk]"];
+"Risk Review" -> "Pending Approval" [label="recommend [risk]"];
+"Pending Approval" -> "Approved" [label="approve [underwriter]"];
+"Pending Approval" -> "Rejected" [label="reject [underwriter]"];
+
+}

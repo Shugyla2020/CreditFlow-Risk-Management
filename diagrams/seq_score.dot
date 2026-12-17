@@ -1,0 +1,86 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Sequence | score";
+rankdir=TB; node [shape=box];
+p0 [label="Риск-аналитик",group="g0"];
+p1 [label="React",group="g1"];
+p2 [label="API",group="g2"];
+p3 [label="Strategy",group="g3"];
+p4 [label="DB",group="g4"];
+{rank=same; p0;p1;p2;p3;p4;}
+n0_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];p0 -> n0_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n0_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];p1 -> n0_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n0_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];p2 -> n0_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n0_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];p3 -> n0_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n0_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];p4 -> n0_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n0_0;n0_1;n0_2;n0_3;n0_4;}
+n0_0->n0_1 [label="1. Запуск",constraint=false];
+n0_0->n0_1 [style=invis,weight=100];
+n0_1->n0_2 [style=invis,weight=100];
+n0_2->n0_3 [style=invis,weight=100];
+n0_3->n0_4 [style=invis,weight=100];
+n1_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];n0_0 -> n1_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n1_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];n0_1 -> n1_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n1_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];n0_2 -> n1_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n1_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];n0_3 -> n1_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n1_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];n0_4 -> n1_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n1_0;n1_1;n1_2;n1_3;n1_4;}
+n1_1->n1_2 [label="2. POST /action score",constraint=false];
+n1_0->n1_1 [style=invis,weight=100];
+n1_1->n1_2 [style=invis,weight=100];
+n1_2->n1_3 [style=invis,weight=100];
+n1_3->n1_4 [style=invis,weight=100];
+n2_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];n1_0 -> n2_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n2_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];n1_1 -> n2_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n2_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];n1_2 -> n2_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n2_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];n1_3 -> n2_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n2_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];n1_4 -> n2_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n2_0;n2_1;n2_2;n2_3;n2_4;}
+n2_2->n2_4 [label="3. SELECT app/report",constraint=false];
+n2_0->n2_1 [style=invis,weight=100];
+n2_1->n2_2 [style=invis,weight=100];
+n2_2->n2_3 [style=invis,weight=100];
+n2_3->n2_4 [style=invis,weight=100];
+n3_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];n2_0 -> n3_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n3_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];n2_1 -> n3_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n3_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];n2_2 -> n3_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n3_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];n2_3 -> n3_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n3_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];n2_4 -> n3_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n3_0;n3_1;n3_2;n3_3;n3_4;}
+n3_2->n3_3 [label="4. predict(features)",constraint=false];
+n3_0->n3_1 [style=invis,weight=100];
+n3_1->n3_2 [style=invis,weight=100];
+n3_2->n3_3 [style=invis,weight=100];
+n3_3->n3_4 [style=invis,weight=100];
+n4_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];n3_0 -> n4_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n4_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];n3_1 -> n4_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n4_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];n3_2 -> n4_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n4_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];n3_3 -> n4_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n4_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];n3_4 -> n4_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n4_0;n4_1;n4_2;n4_3;n4_4;}
+n4_3->n4_2 [label="5. probability, factors",constraint=false];
+n4_0->n4_1 [style=invis,weight=100];
+n4_1->n4_2 [style=invis,weight=100];
+n4_2->n4_3 [style=invis,weight=100];
+n4_3->n4_4 [style=invis,weight=100];
+n5_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];n4_0 -> n5_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n5_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];n4_1 -> n5_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n5_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];n4_2 -> n5_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n5_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];n4_3 -> n5_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n5_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];n4_4 -> n5_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n5_0;n5_1;n5_2;n5_3;n5_4;}
+n5_2->n5_4 [label="6. INSERT scoring + audit",constraint=false];
+n5_0->n5_1 [style=invis,weight=100];
+n5_1->n5_2 [style=invis,weight=100];
+n5_2->n5_3 [style=invis,weight=100];
+n5_3->n5_4 [style=invis,weight=100];
+n6_0 [label="",shape=point,width=.035,group="g0",color="#8CB1BD"];n5_0 -> n6_0 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n6_1 [label="",shape=point,width=.035,group="g1",color="#8CB1BD"];n5_1 -> n6_1 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n6_2 [label="",shape=point,width=.035,group="g2",color="#8CB1BD"];n5_2 -> n6_2 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n6_3 [label="",shape=point,width=.035,group="g3",color="#8CB1BD"];n5_3 -> n6_3 [arrowhead=none,style=dashed,color="#9DB7C1"];
+n6_4 [label="",shape=point,width=.035,group="g4",color="#8CB1BD"];n5_4 -> n6_4 [arrowhead=none,style=dashed,color="#9DB7C1"];
+{rank=same; n6_0;n6_1;n6_2;n6_3;n6_4;}
+n6_2->n6_1 [label="7. Risk Review",constraint=false];
+n6_0->n6_1 [style=invis,weight=100];
+n6_1->n6_2 [style=invis,weight=100];
+n6_2->n6_3 [style=invis,weight=100];
+n6_3->n6_4 [style=invis,weight=100];
+}

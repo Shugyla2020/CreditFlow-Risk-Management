@@ -1,0 +1,15 @@
+@startuml
+hide footbox
+skinparam monochrome true
+participant "Клиент" as P0
+participant "React" as P1
+participant "API" as P2
+participant "DB" as P3
+P0 -> P1: 1. Анкета
+P1 -> P2: 2. POST /applications
+P2 -> P3: 3. INSERT app/income/debt/audit
+P2 -> P1: 4. Draft
+P1 -> P2: 5. POST /action submit
+P2 -> P3: 6. UPDATE + audit
+P2 -> P1: 7. Submitted
+@enduml

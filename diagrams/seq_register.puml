@@ -1,0 +1,16 @@
+@startuml
+hide footbox
+skinparam monochrome true
+participant "Клиент" as P0
+participant "React" as P1
+participant "API" as P2
+participant "DB" as P3
+P0 -> P1: 1. email/password
+P1 -> P2: 2. POST /register
+P2 -> P3: 3. INSERT user/profile
+P3 -> P2: 4. id
+P2 -> P1: 5. JWT + user
+P1 -> P2: 6. POST /login
+P2 -> P3: 7. SELECT user
+P2 -> P1: 8. JWT
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+hide footbox
+skinparam monochrome true
+participant "Клиент" as P0
+participant "React" as P1
+participant "API" as P2
+participant "DB" as P3
+P0 -> P1: 1. Уведомления
+P1 -> P2: 2. GET /notifications
+P2 -> P3: 3. SELECT by user_id
+P3 -> P2: 4. notifications
+P2 -> P1: 5. JSON
+P1 -> P0: 6. Статус
+P1 -> P2: 7. POST /notifications/id/read
+P2 -> P3: 8. UPDATE read
+@enduml

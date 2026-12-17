@@ -1,0 +1,9 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Analysis model | Boundary / Control / Entity";
+
+rankdir=LR;
+subgraph cluster_b {label="«boundary»"; client [label="Client UI"]; officer [label="Verification UI"]; risk [label="Risk UI"]; underwriter [label="Approval UI"]; admin [label="Admin UI"];}
+subgraph cluster_c {label="«control»"; auth [label="Auth Controller"]; application [label="Application Service"]; verification [label="Verification Service"]; scoring [label="Scoring Service"]; decisions [label="Decision Service"]; administration [label="Admin Service"];}
+subgraph cluster_e {label="«entity»"; user [label="User, Role, CustomerProfile"]; app [label="CreditApplication, LoanProduct"]; fin [label="IncomeRecord, DebtObligation"]; doc [label="ApplicantDocument, CreditBureauReport"]; score [label="ScoringResult, ReviewTask"]; dec [label="CreditDecision, Notification"]; audit [label="AuditEvent"];}
+client->auth;client->application;officer->verification;risk->scoring;underwriter->decisions;admin->administration;auth->user;application->app;application->fin;verification->doc;verification->app;scoring->score;scoring->app;decisions->dec;decisions->app;administration->user;administration->audit;application->audit;decisions->audit;
+
+}

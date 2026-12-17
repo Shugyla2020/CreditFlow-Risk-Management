@@ -1,0 +1,6 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Component | модули и интерфейсы";
+
+rankdir=LR;
+browser [label="React + TypeScript\nPlotly UI"];api [label="FastAPI REST\nJWT / RBAC"];service [label="Service layer\nState / Financial / Audit"];repo [label="Repository\nSQLAlchemy"];db [shape=cylinder,label="PostgreSQL"];ml [label="ScoringStrategy\njoblib model"];bureau [label="Credit Bureau Sandbox\nFastAPI / HTTP"];notify [label="Notification service\nDB + UI"];browser->api [label="HTTPS JSON"];api->service;service->repo;repo->db [label="SQL"];service->ml [label="predict"];service->bureau [label="POST /report"];service->notify;notify->db;
+
+}

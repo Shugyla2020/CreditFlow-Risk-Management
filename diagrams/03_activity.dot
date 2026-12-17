@@ -1,0 +1,12 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Activity | процесс и исключения";
+
+rankdir=TB;
+subgraph cluster_client {label="Клиент"; color="#C0D5DD"; start [shape=point]; form [label="Заполнить черновик"]; submit [label="Отправить"]; correction [label="Исправить"]; end [shape=doublecircle,label="Получить статус"];}
+subgraph cluster_officer {label="Кредитный специалист"; color="#C0D5DD"; verify [label="Принять на проверку"]; docs [shape=diamond,label="Документы полны?"]; back [label="Возврат на доработку"]; retry [label="Повторить позже"];}
+subgraph cluster_external {label="Внешняя система"; color="#C0D5DD"; ext [label="HTTP Sandbox"]; response [shape=diamond,label="Ответ получен?"];}
+subgraph cluster_system {label="Система скоринга"; color="#C0D5DD"; fork [shape=rect,height=.07,width=2,label="",fillcolor="#356579"]; finance [label="Аннуитет / DTI"]; model [label="Модель ML"]; join [shape=rect,height=.07,width=2,label="",fillcolor="#356579"];}
+subgraph cluster_risk {label="Риск-аналитик"; color="#C0D5DD"; assess [label="Анализ прогноза"]; more [shape=diamond,label="Доп. проверка?"]; report [label="Заключение"];}
+subgraph cluster_underwriter {label="Андеррайтер"; color="#C0D5DD"; decision [shape=diamond,label="Решение"]; approved [label="Одобрено"]; rejected [label="Отклонено"];}
+start->form->submit->verify->docs; docs->back [label="Нет"];back->correction->submit;docs->ext [label="Да"]; ext->response;response->retry [label="Нет / timeout"];retry->ext;response->fork [label="Да"];fork->finance;fork->model; finance->join;model->join;join->assess->more;more->verify [label="Да"];more->report [label="Нет"];report->decision;decision->approved [label="Да"];decision->rejected [label="Нет"];approved->end;rejected->end;
+
+}

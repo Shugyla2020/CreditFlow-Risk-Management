@@ -1,0 +1,15 @@
+@startuml
+hide footbox
+skinparam monochrome true
+participant "Андеррайтер" as P0
+participant "React" as P1
+participant "API" as P2
+participant "State" as P3
+participant "DB" as P4
+P0 -> P1: 1. Решение + причина
+P1 -> P2: 2. POST /action approve/reject
+P2 -> P3: 3. next(event,role)
+P3 -> P2: 4. Approved/Rejected
+P2 -> P4: 5. INSERT decision, notification, audit
+P2 -> P1: 6. final status
+@enduml

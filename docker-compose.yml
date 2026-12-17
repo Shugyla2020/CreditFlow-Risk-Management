@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: creditflow
+      POSTGRES_USER: creditflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [creditflow-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U creditflow"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://creditflow:${POSTGRES_PASSWORD}@db:5432/creditflow
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      BUREAU_URL: http://bureau:8001
+      DEMO_SEED: "1"
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+      bureau:
+        condition: service_started
+  bureau:
+    build: .
+    command: ["uvicorn","backend.bureau:app","--host","0.0.0.0","--port","8001"]
+volumes:
+  creditflow-db:

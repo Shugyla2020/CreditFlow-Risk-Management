@@ -1,0 +1,16 @@
+@startuml
+hide footbox
+skinparam monochrome true
+participant "Риск-аналитик" as P0
+participant "React" as P1
+participant "API" as P2
+participant "Strategy" as P3
+participant "DB" as P4
+P0 -> P1: 1. Запуск
+P1 -> P2: 2. POST /action score
+P2 -> P4: 3. SELECT app/report
+P2 -> P3: 4. predict(features)
+P3 -> P2: 5. probability, factors
+P2 -> P4: 6. INSERT scoring + audit
+P2 -> P1: 7. Risk Review
+@enduml

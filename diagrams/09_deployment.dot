@@ -1,0 +1,8 @@
+digraph G { graph [bgcolor="white", pad="0.25", ranksep="0.65", nodesep="0.35", fontname="Arial", fontsize=16, labelloc=t]; node [shape=box, style="rounded,filled", fillcolor="#EAF4F4", color="#356579", fontname="Arial", fontsize=11, margin="0.12"]; edge [color="#537C8E", fontname="Arial", fontsize=9, arrowsize=.7];label="Deployment | Docker Compose";
+
+rankdir=LR;
+subgraph cluster_user {label="Устройство пользователя"; browser [label="Web Browser"];}
+subgraph cluster_host {label="Docker host"; ui [label="frontend build\nStatic assets"];api [label="backend:8000\nFastAPI"];db [shape=cylinder,label="db:5432\nPostgreSQL volume"];ml [label="model.joblib\nread locally"];bureau [label="bureau:8001\nSandbox"];ui->api [label="REST"];api->db [label="TCP"];api->ml [label="read"];api->bureau [label="HTTP"]; }
+browser->api [label="HTTP local demo"];api->ui [label="static"];
+
+}

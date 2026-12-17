@@ -1,0 +1,10 @@
+.env
+*.db
+.venv/
+frontend/node_modules/
+__pycache__/
+.pytest_cache/
+data/*.xls
+data/*.zip
+data/*.csv
+ml/model.joblib
